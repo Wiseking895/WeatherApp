@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="text-white min-h-screen flex flex-col relative overflow-hidden">
+
+  <!-- Background Layer -->
+  <div class="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat bg-blend-overlay bg-hero">
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="flex justify-between items-center p-4 bg-blue-700/60 backdrop-blur-md transition-colors duration-700">
+    <div class="flex items-center gap-3">
+      <img src="/assets/logo.png" alt="Logo" class="w-10 h-10 rounded-full" />
+      <h1 class="text-2xl font-semibold">WeatherNow</h1>
+    </div>
+
+    <button id="menu-btn" class="md:hidden" title="Toggle menu" aria-label="Toggle navigation">
+      <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+      </svg>
+      <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+      <span class="sr-only">Toggle navigation</span>
+    </button>
+
+    <ul id="nav-links" class="hidden md:flex gap-6 text-lg">
+      <li><a href="#" class="hover:text-yellow-400">Home</a></li>
+      <li><a href="#" class="hover:text-yellow-400">About</a></li>
+      <li><a href="#" class="hover:text-yellow-400">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Animated Headline -->
+  <div class="text-center mt-4">
+    <p id="headline-text" class="text-lg italic"></p>
+  </div>
+
+  <!-- Weather Content -->
+  <main class="flex-grow flex flex-col justify-center items-center text-center p-4">
+    <form id="weather-form" class="flex flex-col md:flex-row gap-3 mb-6">
+      <input type="text" id="city-input" placeholder="Enter city..." 
+             class="px-4 py-2 rounded-md text-black focus:outline-none w-64" />
+      <button type="submit" 
+              class="px-5 py-2 bg-yellow-400 text-black font-semibold rounded-md hover:bg-yellow-500 transition">
+        Get Weather
+      </button>
+    </form>
+
+    <div id="weather-result" class="text-center"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 bg-black/40 backdrop-blur-md text-sm">
+    &copy; 2025 WeatherNow | All Rights Reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
